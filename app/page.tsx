@@ -89,7 +89,7 @@ export default function HomePage() {
             
             {/* Logo */}
             <Link href="/" className="font-serif tracking-widest text-xs sm:text-sm uppercase text-white hover:text-[#38BDF8] transition font-bold -ml-2 sm:-ml-4">
-              Ecclewise Preacher
+              ECCLEWISE PREACHER: A Last Days Invention
             </Link>
             
             {/* Desktop Navigation */}

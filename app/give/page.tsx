@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import FlutterwaveSupportModal from './FlutterwaveSupportModal'
 
 export default function GivePage() {
   const pathname = usePathname()
@@ -10,6 +11,7 @@ export default function GivePage() {
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileAboutOpen, setMobileAboutOpen] = useState(false)
+  const [flutterwaveModalOpen, setFlutterwaveModalOpen] = useState(false)
 
   const accountNumber = '1234567890' // Replace with Joseph's actual Bank Account Number
 
@@ -20,8 +22,7 @@ export default function GivePage() {
   }
 
   const handleFlutterwavePayment = () => {
-    const flutterwavePaymentUrl = 'https://flutterwave.com/pay/ecclewisepreacher'
-    window.open(flutterwavePaymentUrl, '_blank')
+    setFlutterwaveModalOpen(true)
   }
 
   return (
@@ -66,9 +67,7 @@ export default function GivePage() {
                 )}
               </div>
 
-             
               <Link href="/books" className={`transition-all ${pathname === '/books' ? 'text-[#38BDF8] font-bold' : 'hover:text-white'}`}>Books</Link>
-          
               <Link href="/contact" className={`transition-all ${pathname === '/contact' ? 'text-[#38BDF8] font-bold' : 'hover:text-white'}`}>Contact</Link>
               <Link href="/give" className={`transition-all ${pathname === '/give' ? 'text-[#38BDF8] font-bold' : 'hover:text-white'}`}>Support</Link>
             </nav>
@@ -99,9 +98,7 @@ export default function GivePage() {
                   </div>
                 )}
               </div>
-             
               <Link href="/books" onClick={() => setMobileMenuOpen(false)} className="py-1 border-b border-white/15">Books</Link>
-              
               <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="py-1 border-b border-white/15">Contact</Link>
               <Link href="/give" onClick={() => setMobileMenuOpen(false)} className="py-1 border-b border-white/15 text-[#38BDF8]">Support</Link>
             </div>
@@ -148,8 +145,9 @@ export default function GivePage() {
             </div>
 
             <button 
+              type="button"
               onClick={handleFlutterwavePayment}
-              className="w-full text-xs sm:text-sm font-bold tracking-widest uppercase text-white bg-[#0B2545] hover:bg-[#0284C7] py-4 rounded-full transition-all shadow-md flex items-center justify-center gap-2"
+              className="w-full text-xs sm:text-sm font-bold tracking-widest uppercase text-white bg-[#0B2545] hover:bg-[#0284C7] py-4 rounded-full transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Pay with Card (Flutterwave)</span>
               <span>&rarr;</span>
@@ -183,8 +181,9 @@ export default function GivePage() {
             </div>
 
             <button 
+              type="button"
               onClick={copyToClipboard}
-              className="w-full text-xs font-bold tracking-widest uppercase text-[#0B2545] bg-[#F8FAFC] border border-[#0284C7] py-4 rounded-full hover:bg-[#0284C7] hover:text-white transition-all shadow-sm"
+              className="w-full text-xs font-bold tracking-widest uppercase text-[#0B2545] bg-[#F8FAFC] border border-[#0284C7] py-4 rounded-full hover:bg-[#0284C7] hover:text-white transition-all shadow-sm cursor-pointer"
             >
               {copied ? '✓ Account Number Copied!' : 'Copy Account Number'}
             </button>
@@ -206,6 +205,12 @@ export default function GivePage() {
       <footer className="w-full max-w-7xl mx-auto px-6 py-8 border-t border-[#CBD5E1] text-center text-xs text-[#475569] font-medium">
         <p>&copy; 2026 Ecclewise Preacher. All rights reserved.</p>
       </footer>
+
+      {/* FLUTTERWAVE POP-UP MODAL */}
+      <FlutterwaveSupportModal
+        isOpen={flutterwaveModalOpen}
+        onClose={() => setFlutterwaveModalOpen(false)}
+      />
 
     </div>
   )
